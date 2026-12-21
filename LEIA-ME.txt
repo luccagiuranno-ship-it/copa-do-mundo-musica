@@ -1,0 +1,12 @@
+Copa Musical 2026 — versão para hospedagem Node.js
+
+Não precisa instalar nada no computador. Em uma plataforma de hospedagem que execute Node.js (ex: Render), importe este projeto ou envie os arquivos pelo editor web e execute npm start. Configure a porta pública conforme a plataforma. Compartilhe o endereço HTTPS gerado e o código da sala.
+
+O catálogo de 128 músicas ainda precisa ser preenchido pelo anfitrião. Uma por linha, no formato: Música — Artista. Confira se cada lançamento é de 2026; o sistema não verifica datas nem rankings. Os votos são por maioria e o empate é sorteado. O anfitrião encerra cada duelo.
+
+Novidades desta versão:
+- Identificação automática da fase e do número do duelo no topo da tela
+- Botão "Ouvir" em cada música (abre busca no YouTube)
+- Animação de vitória com confetes + destaque da música vencedora + botão "Próximo duelo"
+
+Salas ficam na memória e se perdem ao reiniciar. Use apenas para brincadeira privada; não há autenticação de contas ou proteção robusta contra abuso.

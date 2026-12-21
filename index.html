@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copa Musical 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0f1a;
+  --card:#161b2e;
+  --card2:#1e2540;
+  --border:#2d3658;
+  --gold:#f5c842;
+  --gold-dim:#d4a82e;
+  --text:#f0eef8;
+  --muted:#9aa3c7;
+  --accent:#7b8cff;
+  --danger:#ff8a7a;
+  --success:#5eead4;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.5 system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+header{
+  text-align:center;
+  padding:28px 0 20px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:8px;
+}
+header small{
+  display:block;
+  color:var(--muted);
+  letter-spacing:.18em;
+  font-size:12px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+header h1{
+  font-size:clamp(28px,6.5vw,52px);
+  line-height:1.1;
+  color:var(--gold);
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+header p{color:var(--muted);margin-top:8px;font-size:15px}
+.tag{
+  display:inline-block;
+  margin-top:10px;
+  padding:4px 12px;
+  background:rgba(245,200,66,.12);
+  color:var(--gold);
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+}
+section{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  margin:16px 0;
+}
+h2{font-size:1.25rem;margin-bottom:12px}
+input,textarea,button{
+  font:inherit;
+  border-radius:10px;
+  padding:12px 14px;
+  border:1px solid var(--border);
+}
+input,textarea{
+  background:#0e1220;
+  color:var(--text);
+  width:100%;
+  margin:6px 0 14px;
+}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+button{
+  background:var(--gold);
+  color:#14121a;
+  font-weight:700;
+  cursor:pointer;
+  border:none;
+  transition:transform .15s,background .15s;
+}
+button:hover:not(:disabled){background:var(--gold-dim);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:default}
+button.secondary{
+  background:var(--card2);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+button.secondary:hover:not(:disabled){background:#2a3355}
+.muted{color:var(--muted);font-size:14px}
+#error{color:var(--danger);margin-top:12px;text-align:center;min-height:1.4em}
+
+/* Phase header */
+.phase-header{
+  text-align:center;
+  padding:8px 0 18px;
+}
+.phase-header .title{
+  font-size:13px;
+  letter-spacing:.2em;
+  color:var(--gold);
+  text-transform:uppercase;
+  font-weight:700;
+}
+.phase-header .phase{
+  font-size:clamp(22px,5vw,32px);
+  font-weight:800;
+  margin:6px 0 4px;
+}
+.phase-header .duel-num{
+  font-size:18px;
+  color:var(--muted);
+}
+.phase-header .meta{
+  margin-top:8px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* Progress */
+progress{
+  width:100%;
+  height:8px;
+  border-radius:99px;
+  overflow:hidden;
+  accent-color:var(--gold);
+  margin:12px 0 18px;
+}
+
+/* Duel cards */
+.duel{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.song-card{
+  background:var(--card2);
+  border:2px solid var(--border);
+  border-radius:14px;
+  padding:18px 14px;
+  min-height:140px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:border-color .2s,transform .15s,box-shadow .2s;
+  cursor:pointer;
+  text-align:left;
+}
+.song-card:hover:not(:disabled){
+  border-color:var(--gold);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.song-card:disabled{
+  opacity:.7;
+  cursor:default;
+}
+.song-card.selected{
+  border-color:var(--gold);
+  background:rgba(245,200,66,.08);
+}
+.song-name{
+  font-size:17px;
+  font-weight:600;
+  line-height:1.3;
+  overflow-wrap:anywhere;
+  margin-bottom:12px;
+}
+.song-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.btn-listen{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+  padding:7px 12px;
+  border-radius:8px;
+  font-weight:600;
+}
+.btn-listen:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  background:rgba(123,140,255,.08);
+}
+.btn-vote{
+  flex:1;
+  min-width:80px;
+  font-size:14px;
+  padding:9px 12px;
+}
+
+/* Victory overlay */
+#victory{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(8,10,20,.92);
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:24px;
+  text-align:center;
+}
+#victory.show{display:flex}
+#victory h2{
+  font-size:clamp(18px,4vw,24px);
+  color:var(--muted);
+  margin-bottom:8px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+#victory .winner-name{
+  font-size:clamp(28px,7vw,48px);
+  font-weight:800;
+  color:var(--gold);
+  line-height:1.2;
+  margin:12px 0 20px;
+  animation:popIn .6s cubic-bezier(.2,1.2,.4,1) both;
+}
+#victory .advance-msg{
+  font-size:18px;
+  color:var(--success);
+  margin-bottom:28px;
+  animation:fadeUp .5s .3s both;
+}
+#victory button{
+  font-size:16px;
+  padding:14px 28px;
+  animation:fadeUp .5s .5s both;
+}
+
+@keyframes popIn{
+  from{opacity:0;transform:scale(.6)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Confetti */
+.confetti-piece{
+  position:fixed;
+  width:10px;height:10px;
+  top:-20px;
+  z-index:101;
+  animation:fall linear forwards;
+  pointer-events:none;
+  border-radius:2px;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* Finished screen */
+.champ-screen{
+  text-align:center;
+  padding:40px 20px;
+}
+.champ-screen small{
+  display:block;
+  letter-spacing:.15em;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+.champ-screen h1{
+  font-size:clamp(28px,6vw,48px);
+  color:var(--gold);
+  margin-bottom:24px;
+}
+
+@media(max-width:560px){
+  .duel{grid-template-columns:1fr}
+  .song-card{min-height:110px}
+  main{padding:14px 12px 40px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <small>CAMPEONATO • EDIÇÃO 2026</small>
+  <h1>Copa Musical 2026</h1>
+  <p>128 músicas · 7 rodadas · 1 campeã</p>
+  <span class="tag">Somente lançamentos de 2026</span>
+</header>
+<div id="app"></div>
+<p id="error" role="alert"></p>
+</main>
+
+<div id="victory">
+  <h2>Vencedora do duelo</h2>
+  <div class="winner-name" id="vic-name"></div>
+  <p class="advance-msg">Avançou de fase!</p>
+  <button id="vic-next">Próximo duelo</button>
+</div>
+
+<script>
+const app = document.querySelector('#app');
+const err = document.querySelector('#error');
+const victoryEl = document.querySelector('#victory');
+const vicName = document.querySelector('#vic-name');
+const vicNext = document.querySelector('#vic-next');
+
+let session = null;
+let state = null;
+let draft = '';
+let pendingState = null; // state after advance, shown after celebration
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(action, extra = {}) {
+  try {
+    err.textContent = '';
+    let r = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, ...session, ...extra })
+    });
+    let j = await r.json();
+    if (!r.ok) throw Error(j.error);
+    return j;
+  } catch (e) {
+    err.textContent = e.message;
+    throw e;
+  }
+}
+
+function home() {
+  app.innerHTML = `
+    <section>
+      <h2>Entrar na copa</h2>
+      <label>Seu nome<input id="name" maxlength="30" placeholder="Seu apelido"></label>
+      <button onclick="enter(true)">Criar sala</button>
+      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0">
+      <label>Código da sala<input id="code" maxlength="6" placeholder="ABC123"></label>
+      <button class="secondary" onclick="enter(false)">Entrar na sala</button>
+    </section>
+    <section>
+      <h2>Como funciona</h2>
+      <p>Crie uma sala e compartilhe o código. Todos votam nos duelos. A maioria avança; empates são decididos por sorteio. O anfitrião encerra cada duelo.</p>
+      <p class="muted" style="margin-top:10px">O catálogo precisa ser preenchido pelo anfitrião com 128 faixas de 2026. O jogo não verifica datas automaticamente.</p>
+    </section>`;
+}
+
+async function enter(create) {
+  try {
+    let name = document.querySelector('#name').value.trim();
+    if (!name) throw Error('Informe seu nome');
+    let code = document.querySelector('#code').value.trim().toUpperCase();
+    session = await api(create ? 'create' : 'join', { name, code });
+    await refresh();
+  } catch (e) {
+    err.textContent = e.message;
+  }
+}
+
+async function refresh() {
+  if (!session) return;
+  try {
+    let s = await api('state');
+    // Don't overwrite if we're showing victory
+    if (victoryEl.classList.contains('show')) return;
+    let key = JSON.stringify({ status: s.status, round: s.round, match: s.match, pair: s.pair, count: s.count, voted: s.voted, winner: s.winner });
+    if (key !== state) {
+      state = key;
+      render(s);
+    }
+  } catch (e) {}
+}
+
+function phaseLabel(round) {
+  const labels = [
+    'Rodada de 128',
+    'Rodada de 64',
+    'Rodada de 32',
+    'Oitavas de final',
+    'Quartas de final',
+    'Semifinal',
+    'Final'
+  ];
+  return labels[round] || `Rodada ${round + 1}`;
+}
+
+function totalMatches(round) {
+  // 64, 32, 16, 8, 4, 2, 1
+  return 64 / (2 ** round);
+}
+
+function render(s) {
+  if (s.status === 'lobby') {
+    let old = document.querySelector('#songs');
+    if (old) draft = old.value;
+    app.innerHTML = `
+      <section>
+        <h2>Sala ${esc(s.code)}</h2>
+        <p>Compartilhe o código com seus amigos.</p>
+        <p style="margin-top:8px"><strong>Jogadores:</strong> ${s.players.map(esc).join(', ')}</p>
+      </section>
+      ${s.host ? `
+        <section>
+          <h2>Montar catálogo</h2>
+          <p>Insira 128 faixas lançadas em 2026, uma por linha, no formato <strong>Música — Artista</strong>. A ordem será sorteada.</p>
+          <textarea id="songs" placeholder="Música — Artista">${esc(draft)}</textarea>
+          <button onclick="start()">Sortear e iniciar</button>
+        </section>` : `
+        <section><p class="muted">Aguardando o anfitrião iniciar o torneio…</p></section>`}`;
+    return;
+  }
+
+  if (s.status === 'finished') {
+    app.innerHTML = `
+      <div class="champ-screen">
+        <small>CAMPEÃ DA COPA MUSICAL 2026</small>
+        <h1>🏆 ${esc(s.winner)}</h1>
+        <button onclick="location.reload()">Nova copa</button>
+      </div>`;
+    launchConfetti(80);
+    return;
+  }
+
+  // Playing
+  const total = totalMatches(s.round);
+  const phase = phaseLabel(s.round);
+  const duelNum = s.match + 1;
+
+  app.innerHTML = `
+    <div class="phase-header">
+      <div class="title">Copa Musical 2026</div>
+      <div class="phase">${esc(phase)}</div>
+      <div class="duel-num">Duelo ${duelNum} de ${total}</div>
+      <div class="meta">Fase atual • 128 músicas no início</div>
+    </div>
+    <section>
+      <progress value="${s.match}" max="${total}"></progress>
+      <p style="margin-bottom:14px">Escolha a música que deve avançar.</p>
+      <div class="duel">
+        ${s.pair.map((v, i) => `
+          <div class="song-card ${s.voted ? 'selected' : ''}" ${s.voted ? '' : `onclick="vote(${i},${s.round},${s.match})"`}>
+            <div class="song-name">${esc(v)}</div>
+            <div class="song-actions">
+              <button class="btn-listen" onclick="event.stopPropagation(); listen('${esc(v).replace(/'/g, "\\'")}')">▶ Ouvir</button>
+              ${s.voted ? '' : `<button class="btn-vote" onclick="event.stopPropagation(); vote(${i},${s.round},${s.match})">Votar</button>`}
+            </div>
+          </div>`).join('')}
+      </div>
+      <p class="muted" style="margin-top:14px">
+        ${s.voted ? 'Voto registrado. ' : ''}${s.count} de ${s.total} jogadores votaram.
+      </p>
+      ${s.host ? `<button style="margin-top:12px;width:100%" onclick="advance()">Encerrar duelo e avançar</button>` : ''}
+    </section>`;
+}
+
+function listen(song) {
+  const q = encodeURIComponent(song);
+  window.open(`https://www.youtube.com/results?search_query=${q}`, '_blank');
+}
+
+async function start() {
+  try {
+    draft = document.querySelector('#songs').value;
+    let songs = draft.split(/\n/).map(s => s.trim()).filter(Boolean);
+    await api('start', { songs });
+    await refresh();
+  } catch (e) {}
+}
+
+async function vote(choice, round, match) {
+  try {
+    await api('vote', { choice, round, match });
+    await refresh();
+  } catch (e) {}
+}
+
+async function advance() {
+  try {
+    const current = JSON.parse(state);
+    let s = await api('next', { round: current.round, match: current.match });
+    if (s.lastWinner) {
+      pendingState = s;
+      showVictory(s.lastWinner);
+    } else {
+      state = null;
+      render(s);
+    }
+  } catch (e) {}
+}
+
+function showVictory(winner) {
+  vicName.textContent = winner;
+  victoryEl.classList.add('show');
+  launchConfetti(60);
+}
+
+vicNext.addEventListener('click', () => {
+  victoryEl.classList.remove('show');
+  // Clear confetti
+  document.querySelectorAll('.confetti-piece').forEach(el => el.remove());
+  if (pendingState) {
+    state = null;
+    render(pendingState);
+    pendingState = null;
+  } else {
+    refresh();
+  }
+});
+
+function launchConfetti(count = 50) {
+  const colors = ['#f5c842', '#7b8cff', '#5eead4', '#ff8a7a', '#f0eef8', '#d4a82e'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+    el.style.animationDelay = (Math.random() * 0.8) + 's';
+    el.style.width = (6 + Math.random() * 8) + 'px';
+    el.style.height = (6 + Math.random() * 8) + 'px';
+    el.style.transform = `rotate(${Math.random() * 360}deg)`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  }
+}
+
+home();
+setInterval(refresh, 1500);
+</script>
+</body>
+</html>
